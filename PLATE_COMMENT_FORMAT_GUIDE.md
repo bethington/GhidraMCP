@@ -4,7 +4,7 @@ This guide provides the exact formatting template for creating structured functi
 
 ## Format Template
 
-**IMPORTANT**: Do NOT include any decorative borders or `/* */` markers - Ghidra adds these automatically!
+**IMPORTANT**: Do NOT include any decorative borders or `/* */` markers or Escaped characters like `/n` - Ghidra adds these automatically!
 
 ```
 [ONE-LINE FUNCTION SUMMARY]

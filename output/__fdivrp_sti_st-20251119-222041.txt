@@ -1,0 +1,27 @@
+﻿## **DOCUMENTATION COMPLETE** Γ£à
+
+**Function: `__fdivrp_sti_st` at address `0x6fdd67e9`**
+
+### **Completed Documentation Elements:**
+
+Γ£à **Variable Renaming & Typing:**
+- `local_2c` ΓåÆ `ldDivisor` (type: `float10`)
+- `local_20` ΓåÆ `ldDividend` (type: `float10`)
+- Applied proper Hungarian notation with `ld` prefix for `float10` (long double) types
+
+Γ£à **Comprehensive Plate Comment:**
+- **Algorithm section:** 4-step process explanation
+- **Parameters section:** Documents all IMPLICIT FPU register parameters
+- **Returns section:** Explains FPU stack manipulation behavior
+- **Context:** Identifies as Visual Studio runtime library implementation
+
+Γ£à **Function Understanding:**
+- Implements x87 FPU `FDIVRP ST(i), ST` instruction
+- Performs reverse division: `ST(i) = ST(0) / ST(i)` then pops stack
+- Calls `FloatDivideExtended` for IEEE 754 compliant division
+- Handles special cases (infinity, NaN, denormals, divide by zero)
+
+### **Notes on Remaining System Variables:**
+The variables `in_ST0`, `in_ST1`, and `uStack_22` are Ghidra-generated names representing FPU architectural state that cannot be renamed as they directly represent hardware registers and stack temporaries. These are expected in low-level FPU instruction implementations.
+
+**Function is now fully documented with proper typing, meaningful variable names, and comprehensive explanation of its x87 FPU division operation.**

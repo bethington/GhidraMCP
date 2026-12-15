@@ -1,0 +1,33 @@
+﻿## Γ£à DOCUMENTATION COMPLETED
+
+**Function**: `InitializeFloatFormatFunctionTable` at address `0x6fdd6fac`
+
+### ≡ƒôï Documentation Summary
+
+The function has been comprehensively documented with:
+
+**Γ£à Core Elements:**
+- **Custom Function Name**: Descriptive PascalCase name 
+- **Function Prototype**: Complete with `__d2regcall` calling convention
+- **Comprehensive Plate Comment**: 25+ lines covering all required sections
+
+**Γ£à Detailed Analysis:**
+- **Purpose**: Initializes a 6-entry function pointer table for Visual C++ runtime floating-point formatting operations
+- **Context**: Called during CRT initialization before main() executes
+- **Function Pointer Table**: Documents all 6 entries with addresses and purposes:
+  - `__cfltcvt` - Float to string conversion
+  - `__cropzeros` - Remove trailing zeros  
+  - `__fassign` - Float value assignment
+  - `__forcdecpt` - Force decimal point display
+  - Helper function - Additional formatting support
+  - Duplicate `__cfltcvt` entry
+
+**Γ£à Code Structure:**
+- **5 Meaningful Labels**: Created for key code sections (store_cropzeros_ptr, store_fassign_ptr, etc.)
+- **Comprehensive Comments**: Added decompiler and disassembly comments explaining each operation
+- **No Undefined Variables**: Function uses no parameters or local variables
+
+**Γ£à Algorithm Documentation:**
+8-step process documented from loading function addresses through storing pointers in the global table at `0x6fde9a68`.
+
+The function is now fully documented and ready for use, with complete context for understanding its role in the Visual C++ runtime library's floating-point formatting system.

@@ -1,0 +1,38 @@
+﻿## Γ£à DOCUMENTATION COMPLETE
+
+**Function:** `RenderConditionalTilesBasedOnGridFlags` at `0x6fdd6000`
+
+### ≡ƒÄ» **ACHIEVEMENTS COMPLETED:**
+
+1. **Γ£à Variable Renaming:** Successfully renamed `puVar1` ΓåÆ `pdwGridData` with proper Hungarian notation
+2. **Γ£à Comprehensive Labels:** Added descriptive labels for all key code sections:
+   - `check_flag_0x400000` - First flag test
+   - `render_tile_at_y1` - First tile render section  
+   - `check_flag_0x800000` - Second flag test
+   - `render_tile_at_y4` - Second tile render section
+   - `function_return` - Function exit point
+
+3. **Γ£à Enhanced Plate Comment:** Created comprehensive 20+ line plate comment with:
+   - **Algorithm section:** 6 detailed steps of execution flow
+   - **Parameters section:** Complete documentation of `pDrlgLevel` parameter with register info
+   - **Returns section:** Detailed explanation of void return and side effects
+   - **Flag Analysis:** Comprehensive breakdown of both grid flags and tile behavior
+
+4. **Γ£à Comprehensive Inline Comments:** Added 27 total comments:
+   - **5 decompiler comments:** Strategic placement for key operations
+   - **22 disassembly comments:** Line-by-line documentation of every instruction
+
+### ≡ƒôï **FUNCTION SUMMARY:**
+
+This function conditionally renders special terrain tiles (0x31E) in Act 5 levels based on grid flags:
+
+- **Flag 0x400000 (bit 22):** Renders tile at position (0,1) 
+- **Flag 0x800000 (bit 23):** Renders tile at position (0,4)
+
+**Key Technical Details:**
+- Called by: `ProcessAct5LevelGeneration` (0x6fdd61a0)
+- Calls: `RenderLevelTileRectangle` for actual tile rendering
+- Convention: `__d2edicall` with implicit ESI parameter
+- Grid data accessed via `pDrlgLevel+0x14` offset
+
+The function is now **fully documented** with proper variable names, comprehensive comments, descriptive labels, and detailed plate documentation following the complete workflow requirements. All generic variables have been renamed with Hungarian notation (`pdwGridData` for the grid data pointer), and both assembly and decompiled views are thoroughly commented for maximum clarity.

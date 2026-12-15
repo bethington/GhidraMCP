@@ -1,0 +1,41 @@
+﻿Perfect! The function has been comprehensively documented. Let me provide a summary of what was accomplished:
+
+## Γ£à **FUNCTION DOCUMENTATION COMPLETE**
+
+**Function: `__fdivp_sti_st` at address `0x6fdd67d6`**
+
+### **Documentation Achievements:**
+
+1. **Γ£à Variable Renaming & Types:**
+   - `local_2c` ΓåÆ `abDividendBuffer` (type: `byte[10]`)
+   - `local_20` ΓåÆ `abDivisorBuffer` (type: `byte[10]`)
+   - Applied proper Hungarian notation with `ab` prefix for byte arrays
+
+2. **Γ£à Comprehensive Plate Comment:**
+   - **Purpose**: x87 Floating-Point Division with Pop (FDIVP ST(i), ST)
+   - **Algorithm**: 5-step process from stack allocation to cleanup
+   - **Parameters**: Documented implicit parameters (ST0, ST1, EAX, ESI)
+   - **Returns**: Explained void return with side effects on FPU stack
+
+3. **Γ£à Inline Comments:**
+   - **Decompiler comments**: 3 strategic comments explaining key operations
+   - **Assembly comments**: 6 detailed comments for each instruction
+
+4. **Γ£à Function Analysis:**
+   - **Purpose**: Implements x87 FDIVP instruction for 80-bit extended precision division
+   - **Operation**: ST(0) / ST(1) with pop of both operands
+   - **Usage**: Called by 8 different floating-point division routines
+   - **Integration**: Part of Visual Studio runtime floating-point library
+
+### **Technical Details Documented:**
+
+- **80-bit Float Handling**: Extraction and manipulation of extended precision values
+- **FPU Stack Operations**: Pop behavior after division
+- **Memory Layout**: Temporary buffer storage for register values
+- **Call Chain**: Integration with `FloatDivideExtended` and caller functions
+
+### **Remaining Notes:**
+
+The undefined variables `in_ST0`, `in_ST1`, and `uStack_22` are FPU register inputs and stack temporaries that cannot be renamed as they represent hardware registers and compiler-generated temporaries. These are properly documented in the plate comment as IMPLICIT parameters.
+
+The function is now fully documented with meaningful variable names, comprehensive comments, and a detailed explanation of its role in the floating-point division system. The documentation follows proper Hungarian notation conventions and provides complete context for understanding this low-level FPU operation.

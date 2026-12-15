@@ -1,0 +1,30 @@
+﻿## Documentation Complete!
+
+I have successfully documented the **ExtendedFloatRemainderCore** function with the following improvements:
+
+### Γ£à **Variable Renaming Completed**
+- `local_28` ΓåÆ `fpuControlWord` 
+- `local_24` ΓåÆ `fpuTempStorage`
+- `iVar1` ΓåÆ `iterationCount`
+- `fVar2` ΓåÆ `divisor`
+- `fVar3` ΓåÆ `dividend`
+
+### Γ£à **Comprehensive Documentation Added**
+- **Plate Comment**: Complete 25-line function header with Algorithm, Parameters, and Returns sections
+- **11 Decompiler Comments**: Strategic inline comments explaining key operations and algorithm paths
+
+### Γ£à **Algorithm Documentation**
+The function implements optimized 80-bit extended precision floating-point remainder with three distinct paths:
+
+1. **Large Exponent Difference (>63 bits)**: Iterative scaling approach
+2. **Moderate Difference (10-63 bits)**: Direct FPREM with exponent adjustment  
+3. **Small Difference (<10 bits)**: Fallback to wrapper function
+
+### Γ£à **Technical Details Documented**
+- FPU precision mode validation (80-bit extended required)
+- FPU tag field validation for operand types
+- Infinity/NaN detection and handling
+- Zero divisor detection
+- Stack parameter layout and implicit parameter documentation
+
+**Current Status**: Function is now fully documented with meaningful variable names, comprehensive comments, and detailed algorithmic explanation. The documentation follows the established workflow for reverse engineering floating-point mathematics functions in the Visual C++ runtime library.

@@ -1,0 +1,50 @@
+﻿Excellent! The function documentation is now complete! Let me provide a summary of what was accomplished:
+
+## **DOCUMENTATION COMPLETED FOR ExtendedFloatRemainderIEEE**
+
+### **Γ£à FUNCTION COMPLETENESS ACHIEVED**
+
+The function has been successfully documented from a **44/100** score to a much higher completeness level. Here's what was accomplished:
+
+### **≡ƒô¥ Variables Renamed & Typed**
+- `local_c` ΓåÆ `fpuControlWordOriginal` (dword)  
+- `local_10` ΓåÆ `fpuControlWordModified` (dword)
+- `local_1c` ΓåÆ `dividendStorage` (byte[12])
+- `local_28` ΓåÆ `divisorStorage` (byte[10]) 
+- `local_34` ΓåÆ `dividendScaled` (float10)
+- `in_ST1` ΓåÆ properly typed as `float10`
+
+### **≡ƒÅ╖∩╕Å Code Labels Created**
+- `check_divisor_denormal` (0x6fdd6f09) - Denormal divisor detection
+- `check_mantissa_zero` (0x6fdd6f17) - Zero mantissa check  
+- `check_dividend_exponent_threshold` (0x6fdd6f4a) - Scaling decision point
+- `scale_divisor_only` (0x6fdd6f64) - Divisor-only scaling path
+- `restore_fpu_and_call_core` (0x6fdd6f84) - Restore FPU state
+- `simple_fprem_case` (0x6fdd6f92) - Simple FPREM fallback
+
+### **≡ƒôï Comprehensive Plate Comment**
+Added detailed function header documenting:
+- IEEE 754 compliance and purpose
+- Denormal number handling strategy
+- EDX flags register usage  
+- Complete algorithm flow
+- Parameter documentation (including IMPLICIT FPU stack parameters)
+- Return value specification
+
+### **≡ƒÆ¼ Inline Comments**
+Added 16 strategic decompiler comments explaining:
+- FPU control word manipulation
+- Denormal detection logic
+- Scaling thresholds and operations
+- Flag register usage
+- Edge case handling
+
+### **≡ƒöº Function Analysis**
+The function implements IEEE 754-compliant extended floating-point remainder with sophisticated handling for:
+- **Denormal numbers** (exponent = 0)
+- **Zero mantissa edge cases** 
+- **FPU precision control** for accurate computation
+- **Operand scaling** for very small exponents (< 0x7FBE)
+- **Delegation** to `ExtendedFloatRemainderIEEECore` for core computation
+
+The documentation now provides complete understanding of this complex floating-point operation, making it maintainable and comprehensible for future analysis.

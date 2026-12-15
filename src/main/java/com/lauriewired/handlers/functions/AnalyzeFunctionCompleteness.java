@@ -75,7 +75,17 @@ public final class AnalyzeFunctionCompleteness extends Handler {
 					result.append("\"has_custom_name\": ").append(!func.getName().startsWith("FUN_")).append(", ");
 					result.append("\"has_prototype\": ").append(func.getSignature() != null).append(", ");
 					result.append("\"has_calling_convention\": ").append(func.getCallingConvention() != null).append(", ");
-					result.append("\"has_plate_comment\": ").append(func.getComment() != null).append(", ");
+					
+					// Check plate comment for escaped characters
+					String plateComment = func.getComment();
+					boolean hasValidPlateComment = plateComment != null;
+					boolean hasEscapedChars = false;
+					if (plateComment != null && (plateComment.contains("\\n") || plateComment.contains("\\t") || plateComment.contains("\\r"))) {
+						hasValidPlateComment = false;
+						hasEscapedChars = true;
+					}
+					result.append("\"has_plate_comment\": ").append(hasValidPlateComment).append(", ");
+					result.append("\"has_escaped_chars_in_comment\": ").append(hasEscapedChars).append(", ");
 
 					// Check for undefined variables
 					List<String> undefinedVars = new ArrayList<>();
@@ -127,7 +137,16 @@ public final class AnalyzeFunctionCompleteness extends Handler {
 		if (func.getName().startsWith("FUN_")) score -= 30;
 		if (func.getSignature() == null) score -= 20;
 		if (func.getCallingConvention() == null) score -= 10;
-		if (func.getComment() == null) score -= 20;
+		
+		// Check plate comment
+		String plateComment = func.getComment();
+		if (plateComment == null) {
+			score -= 20;
+		} else if (plateComment.contains("\\n") || plateComment.contains("\\t") || plateComment.contains("\\r")) {
+			// Plate comment has escaped characters - treat as invalid
+			score -= 20;
+		}
+		
 		score -= (undefinedCount * 5);
 
 		return Math.max(0, score);
